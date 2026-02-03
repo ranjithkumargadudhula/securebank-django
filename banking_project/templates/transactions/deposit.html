@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Deposit Money - SecureBank{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-custom">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4 text-success">
+                    <i class="fas fa-money-bill"></i> Deposit Money
+                </h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Select Account</label>
+                        <select name="account_id" class="form-control" required>
+                            {% for account in accounts %}
+                            <option value="{{ account.id }}">{{ account.account_number }} - ₹{{ account.balance }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount</label>
+                        <input type="number" name="amount" class="form-control" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-check"></i> Deposit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
